@@ -7,6 +7,22 @@ The same UI also runs as a **web app**. Requests from the browser go through
 by CORS or forbidden headers. Run it on your own machine to reach localhost and intranet
 APIs, or deploy it in relay mode next to a hosted UI. See [ApiForge on the web](docs/WEB.md).
 
+## Screenshots
+
+Screenshots from the [project introduction on Zhihu](https://zhuanlan.zhihu.com/p/2095584895900856782).
+
+**HTTP request workspace**
+
+![HTTP request workspace](docs/images/zhihu/2095584895900856782-01.jpg)
+
+**Protocol workspace**
+
+![Protocol workspace](docs/images/zhihu/2095584895900856782-02.jpg)
+
+**Collection runner**
+
+![Collection runner](docs/images/zhihu/2095584895900856782-03.jpg)
+
 ## Current main (1.0.0)
 
 All development continues directly on `main`. The v0.7/v0.8 protocol, runner, authentication and environment work, v1.0 update/persistence work, and modular architecture refactor are integrated here. See [Module architecture](docs/ARCHITECTURE.md) and [release signing requirements](RELEASE_SECURITY.md).
