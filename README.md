@@ -1,11 +1,25 @@
+<div align="center">
+
+<img src="src-tauri/icons/icon.svg" width="96" height="96" alt="ApiForge Logo" />
+
 # ApiForge
+
+**A local-first desktop & web API client built with Tauri 2, React, and Rust.**
+
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/ApiForge?color=007aff&label=Release)](https://github.com/wangchaozhi/ApiForge/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/ApiForge?style=flat&color=f59e0b)](https://github.com/wangchaozhi/ApiForge/stargazers)
+
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
+[Download Latest](https://github.com/wangchaozhi/ApiForge/releases/latest)
+
+</div>
+
+---
 
 ApiForge is a local-first desktop API client inspired by Postman and Insomnia. It uses Tauri 2 for the desktop shell, React + TypeScript for the UI, Rust + reqwest for the native HTTP engine, and SQLite for request history.
 
-The same UI also runs as a **web app**. Requests from the browser go through
-`apiforge-agent`, which uses the desktop app's Rust engine, so the web build is not limited
-by CORS or forbidden headers. Run it on your own machine to reach localhost and intranet
-APIs, or deploy it in relay mode next to a hosted UI. See [ApiForge on the web](docs/WEB.md).
+The same UI also runs as a **web app**. Requests from the browser go through `apiforge-agent`, which uses the desktop app's Rust engine, so the web build is not limited by CORS or forbidden headers. Run it on your own machine to reach localhost and intranet APIs, or deploy it in relay mode next to a hosted UI. See [ApiForge on the web](docs/WEB.md).
 
 ## Screenshots
 
@@ -150,8 +164,7 @@ cargo test --manifest-path agent/Cargo.toml --locked
 
 ## Architecture
 
-See [Module architecture](docs/ARCHITECTURE.md) for module ownership, dependency
-boundaries, persistence compatibility and validation commands.
+See [Module architecture](docs/ARCHITECTURE.md) for module ownership, dependency boundaries, persistence compatibility and validation commands.
 
 ```text
 React + TypeScript
@@ -187,22 +200,13 @@ The request data model remains independent from the UI so a future CLI, Collecti
 
 ## Languages
 
-ApiForge supports **English** and **简体中文** across the workspace, settings, dialogs,
-request editors and response views. Open **Settings → Language** to choose a language
-or follow the system language (the default). Chinese system locales use Simplified
-Chinese; other locales fall back to English. The choice survives restarts, and changing
-languages does not rename saved collections/requests or modify request data.
+ApiForge supports **English** and **简体中文** across the workspace, settings, dialogs, request editors and response views. Open **Settings → Language** to choose a language or follow the system language (the default). Chinese system locales use Simplified Chinese; other locales fall back to English. The choice survives restarts, and changing languages does not rename saved collections/requests or modify request data.
 
-Translations live in `src/i18n/messages.ts`. English source messages are typed keys;
-`{name}` placeholders interpolate display values while `{{variable}}` API variables
-remain literal. `npm test` checks language resolution and placeholder parity.
+Translations live in `src/i18n/messages.ts`. English source messages are typed keys; `{name}` placeholders interpolate display values while `{{variable}}` API variables remain literal. `npm test` checks language resolution and placeholder parity.
 
 ## CI and releases
 
-The toolchain is pinned to Rust **1.98.1** in `rust-toolchain.toml`. Commit
-`package-lock.json`, `src-tauri/Cargo.lock` and `agent/Cargo.lock`; CI uses `npm ci` and locked Cargo builds.
-Pushes to `main` and pull requests run frontend validation and the same installer
-build matrix used by releases:
+The toolchain is pinned to Rust **1.98.1** in `rust-toolchain.toml`. Commit `package-lock.json`, `src-tauri/Cargo.lock` and `agent/Cargo.lock`; CI uses `npm ci` and locked Cargo builds. Pushes to `main` and pull requests run frontend validation and the same installer build matrix used by releases:
 
 | Platform | Architecture | Installers |
 | --- | --- | --- |
@@ -211,9 +215,7 @@ build matrix used by releases:
 | macOS | Intel (x86_64) | `.dmg` |
 | Linux | x86_64 | `.AppImage`, `.deb`, `.rpm` |
 
-**AppImage** is the portable Linux download. It is built on Ubuntu 22.04 for a
-glibc 2.35 baseline; it is not a static binary for every Linux system (for example,
-Alpine/musl is unsupported). Use a compatible desktop distribution and architecture:
+**AppImage** is the portable Linux download. It is built on Ubuntu 22.04 for a glibc 2.35 baseline; it is not a static binary for every Linux system (for example, Alpine/musl is unsupported). Use a compatible desktop distribution and architecture:
 
 ```bash
 chmod +x ApiForge_*.AppImage
@@ -222,9 +224,7 @@ chmod +x ApiForge_*.AppImage
 ./ApiForge_*.AppImage --appimage-extract-and-run
 ```
 
-To publish, synchronize the versions in `package.json`, `package-lock.json`,
-`src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, and `src-tauri/tauri.conf.json`, then run
-`node scripts/check-release-version.mjs`. Commit and push that change before tagging:
+To publish, synchronize the versions in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, and `src-tauri/tauri.conf.json`, then run `node scripts/check-release-version.mjs`. Commit and push that change before tagging:
 
 ```bash
 # Example for the current 0.5.0 version; use the actual version being released.
@@ -232,13 +232,6 @@ git tag -a v0.5.0 -m "ApiForge v0.5.0"
 git push origin v0.5.0
 ```
 
-The `Release` workflow rejects a tag whose version differs from the manifests. It
-builds all installers, uploads platform artifacts, and publishes the GitHub Release
-only after all builds succeed. Tags with a suffix such as `v0.6.0-beta.1` produce
-prereleases. Every platform includes a `SHA256SUMS-<platform>.txt` file. A failed
-workflow can be rerun; uploads replace assets with the same name. Manual runs on a
-branch build downloadable artifacts without publishing or creating a tag.
+The `Release` workflow rejects a tag whose version differs from the manifests. It builds all installers, uploads platform artifacts, and publishes the GitHub Release only after all builds succeed. Tags with a suffix such as `v0.6.0-beta.1` produce prereleases. Every platform includes a `SHA256SUMS-<platform>.txt` file. A failed workflow can be rerun; uploads replace assets with the same name. Manual runs on a branch build downloadable artifacts without publishing or creating a tag.
 
-The default pipeline produces unsigned installers and does not require signing
-secrets. macOS notarization and Windows code signing require separately provisioned
-certificates before distributing signed builds.
+The default pipeline produces unsigned installers and does not require signing secrets. macOS notarization and Windows code signing require separately provisioned certificates before distributing signed builds.
