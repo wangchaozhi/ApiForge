@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/ApiForge?color=007aff&label=Release)](https://github.com/wangchaozhi/ApiForge/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/ApiForge?style=flat&color=f59e0b)](https://github.com/wangchaozhi/ApiForge/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/ApiForge/releases/latest)
 
